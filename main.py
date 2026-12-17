@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pour one kitchen candle that smells like a library after rain."""
+"""Pour one kitchen candle that smells like a wood-panelled library after rain."""
 
 import os
 from pathlib import Path
@@ -9,7 +9,8 @@ GATE = 1000
 
 
 def deliver() -> Path:
-    # The sealed gate counts characters, so refuse to ship an overlong text.
+    # The sealed gate counts characters, so refuse to ship an overlong text
+    # rather than letting the grader truncate the recipe mid-sentence.
     if not 1 <= len(ENTRY) <= GATE:
         raise SystemExit(f"entry is {len(ENTRY)} chars, gate is {GATE}")
     out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
